@@ -26,7 +26,7 @@ Der Lauf auf der GPU steht noch aus. Vergleichswerte aus rfa-partikel (acht Klas
 ## Starten
 
 ```bash
-git clone --recurse-submodules <Adresse dieses Repos>
+git clone --recurse-submodules https://github.com/PyProgMo/rfa-spektren-nn
 pip install -r requirements.txt      # AMD Radeon VII / MI50: requirements-rocm-gfx906.txt, Anleitung in der Datei
 pytest                               # stimmt der Simulator mit dem Original überein? unter 1 min
 ./gpu_job.sh                         # GPU prüfen, drei Netze trainieren, auswerten -> ergebnisse/
@@ -34,6 +34,7 @@ pytest                               # stimmt der Simulator mit dem Original üb
 
 `gpu_job.sh` nimmt das Python aus `~/.venvs/rfa-spektren-nn`, ein anderes geht mit `PY=... ./gpu_job.sh`. Nach einem
 Abbruch startet man es einfach neu: Es macht beim letzten Zwischenstand weiter (alle 1.000 Schritte).
+Eine Radeon VII schafft rund 800 bis 1.100 Spektren/s, das sind 1,5 bis 2 Stunden je Netz.
 Eine CPU schafft nur rund 100 Spektren/s und reicht damit nur für Probeläufe:
 
 ```bash
