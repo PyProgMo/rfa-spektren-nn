@@ -45,13 +45,17 @@ pytest                               # stimmt der Simulator mit dem Original üb
 ```
 
 `gpu_job.sh` nimmt das Python aus `~/.venvs/rfa-spektren-nn`, ein anderes geht mit `PY=... ./gpu_job.sh`. Nach einem
-Abbruch startet man es einfach neu: Es macht beim letzten Zwischenstand weiter (alle 1.000 Schritte).
+Abbruch startet man es einfach neu: Es macht beim letzten Zwischenstand weiter (alle 1.000 Schritte). Fertige Netze
+überspringt es. Zum Neutrainieren vorher `ergebnisse/netz_*.pt` löschen.
 Eine Radeon VII schafft rund 800 bis 1.100 Spektren/s, das sind 1,5 bis 2 Stunden je Netz.
 Eine CPU schafft nur rund 100 Spektren/s und reicht damit nur für Probeläufe:
 
 ```bash
 python training.py --geraet cpu --schritte 30 --batch 128 --alle 30 --ausgabe probe
 ```
+
+Alles Weitere (Netz auf eigene Spektren anwenden, Einstellungen, Erweitern, Fehler beheben):
+[DOKUMENTATION.md](DOKUMENTATION.md)
 
 ## Aufbau
 
@@ -76,8 +80,9 @@ python training.py --geraet cpu --schritte 30 --batch 128 --alle 30 --ausgabe pr
 ## Gut zu wissen
 
 - **Radeon VII / MI50 (gfx906):** `netz.py` schaltet MIOpen ab, weil ein Faltungsnetz damit abstürzte („Memory access
-  fault“). Die GPU 0 nicht über `ROCR_VISIBLE_DEVICES` auswählen, wenn dort eine nicht unterstützte Karte steckt.
+  fault“). `ROCR_VISIBLE_DEVICES` am besten nicht setzen, wenn eine zweite, nicht unterstützte Karte im
+  Rechner steckt.
 - **Unterschied zum Original:** Im Training liegen die Körner eines Stapels auf einem Ring statt auf einem Bandstück
   mit zwei Enden, und jedes Korn hat seine eigene Messzeit.
-- **Grenzen:** Es gelten alle [Grenzen der Simulation](simulation/README.md#grenzen-der-simulation). Ob das Netz echte
+- **Grenzen:** Es gelten alle [Grenzen der Simulation](https://github.com/PyProgMo/rfa-partikel#grenzen-der-simulation). Ob das Netz echte
   Spektren erkennt, ist offen.
