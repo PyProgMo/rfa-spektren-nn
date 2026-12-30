@@ -10,18 +10,30 @@ Neu gegenüber rfa-partikel:
   Spektrum kommt zweimal vor. In rfa-partikel waren es 30.000 feste Spektren, hier sind es 6,1 Millionen je Netz.
 - **Das Netz ist größer:** ein 1D-ResNet mit 812.808 Parametern statt eines CNN mit 76.232.
 
-Die Frage dahinter: Wie viel bringen mehr Daten und ein größeres Netz? Viel Luft ist nicht. Bei 10 ms Messzeit und
-Körnern unter 1 mm erreicht das alte CNN 50,1 %, die Bayes-Näherung 52,6 %.
+Die Frage dahinter: Wie viel bringen mehr Daten und ein größeres Netz zusammen?
 
 ## Ergebnis
 
-Der Lauf auf der GPU steht noch aus. Vergleichswerte aus rfa-partikel (acht Klassen, Raten ergibt 12,5 %):
+![Genauigkeit nach Korngröße](ergebnisse/genauigkeit.png)
 
-| Messzeit | CNN aus rfa-partikel | dieses Netz |
-|---|---|---|
-| 2 ms | 55,7 % | – |
-| 10 ms | 64,2 % | – |
-| 50 ms | 69,9 % | – |
+Acht Klassen, Raten ergibt 12,5 %. Je Messzeit dieselben 10.000 Testkörner, Mittel aus je drei Startwerten:
+
+| Messzeit | CNN aus rfa-partikel | dieses Netz | Differenz (95-%-Intervall) |
+|---|---|---|---|
+| 2 ms | 55,7 % | 57,8 % | 2,1 Punkte (1,6 bis 2,6) |
+| 10 ms | 64,2 % | 66,2 % | 2,0 Punkte (1,5 bis 2,4) |
+| 50 ms | 69,9 % | 73,4 % | 3,5 Punkte (3,0 bis 4,0) |
+
+1. **Das neue Netz ist bei allen Messzeiten besser.** Die drei Startwerte liegen höchstens 0,3 Punkte auseinander.
+2. **Kleine Körner sind damit weitgehend ausgereizt.** Unter 1 mm und bei 10 ms erreicht das Netz 52,4 %, die
+   Bayes-Näherung 52,6 % (altes CNN: 50,1 %). Mehr bringen dort nur bessere Messbedingungen.
+3. **Am meisten gewinnen kleine Körner bei langer Messung:** 0,2 bis 0,3 mm bei 50 ms steigen von 53,7 auf 59,9 %.
+4. **Die Verwechslungen bleiben dieselben:** reine Metalle mit Mischungen, die dasselbe Metall enthalten.
+
+Offen ist, welcher Teil des Gewinns von den zusätzlichen Daten kommt und welcher vom größeren Netz. Beides wurde
+zusammen geändert. Die Bayes-Näherung ist bei vielen Zählungen zu niedrig, deshalb liegt das Netz stellenweise darüber.
+
+![Verwechslungsmatrix](ergebnisse/verwechslung.png)
 
 ## Starten
 

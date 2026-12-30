@@ -1,0 +1,82 @@
+{
+ "seed": 1,
+ "schritte": 12000,
+ "batch": 512,
+ "lr": 0.002,
+ "geraet": "AMD Radeon VII",
+ "torch": "2.14.0+rocm10.1.0a20260822",
+ "verlauf": [
+  {
+   "schritt": 1000,
+   "train": 1.1212999267578125,
+   "val_genauigkeit": 0.6658,
+   "spektren_pro_s": 1003.5129721572255
+  },
+  {
+   "schritt": 2000,
+   "train": 1.05169091796875,
+   "val_genauigkeit": 0.6714,
+   "spektren_pro_s": 1087.7983322939356
+  },
+  {
+   "schritt": 3000,
+   "train": 1.0451617431640625,
+   "val_genauigkeit": 0.6732,
+   "spektren_pro_s": 1069.2559163795654
+  },
+  {
+   "schritt": 4000,
+   "train": 1.042387451171875,
+   "val_genauigkeit": 0.6692,
+   "spektren_pro_s": 1079.917605506283
+  },
+  {
+   "schritt": 5000,
+   "train": 1.0329205322265624,
+   "val_genauigkeit": 0.6752,
+   "spektren_pro_s": 1080.8614486344018
+  },
+  {
+   "schritt": 6000,
+   "train": 1.026957275390625,
+   "val_genauigkeit": 0.6754,
+   "spektren_pro_s": 1075.8939524252864
+  },
+  {
+   "schritt": 7000,
+   "train": 1.023583740234375,
+   "val_genauigkeit": 0.6764,
+   "spektren_pro_s": 1080.9443556761034
+  },
+  {
+   "schritt": 8000,
+   "train": 1.0183397216796874,
+   "val_genauigkeit": 0.677,
+   "spektren_pro_s": 1080.8757754366925
+  },
+  {
+   "schritt": 9000,
+   "train": 1.01514208984375,
+   "val_genauigkeit": 0.675,
+   "spektren_pro_s": 1081.0270153189897
+  },
+  {
+   "schritt": 10000,
+   "train": 1.0113414916992187,
+   "val_genauigkeit": 0.6788,
+   "spektren_pro_s": 1080.7924850981638
+  },
+  {
+   "schritt": 11000,
+   "train": 1.008845458984375,
+   "val_genauigkeit": 0.6802,
+   "spektren_pro_s": 1080.588893942002
+  },
+  {
+   "schritt": 12000,
+   "train": 1.00625341796875,
+   "val_genauigkeit": 0.6786,
+   "spektren_pro_s": 1079.684588281226
+  }
+ ]
+}
