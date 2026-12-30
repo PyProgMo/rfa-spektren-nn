@@ -1,0 +1,15 @@
+# Umgebung für AMD Radeon VII / MI50 (gfx906). PyTorch dafür gibt es nur im Nightly-Index von AMD:
+#   python3.12 -m venv ~/.venvs/rfa-spektren-nn
+#   ~/.venvs/rfa-spektren-nn/bin/pip install -r requirements-rocm-gfx906.txt      (rund 2 GB)
+# Mit pip, nicht mit uv: uv lehnt das Paket rocm-sdk-core ab ("Invalid entry point name amdclang++").
+# Nightlies können aus dem Index verschwinden, deshalb die fertige Umgebung aufheben.
+--index-url https://rocm.nightlies.amd.com/whl-multi-arch/
+--extra-index-url https://pypi.org/simple
+torch[device-gfx906]==2.14.0+rocm10.1.0a20260822
+rocm[libraries,device-gfx906]==10.1.0a20260822
+numpy==2.5.3
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib>=3.7
+xraydb
+pytest
