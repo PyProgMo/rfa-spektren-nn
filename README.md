@@ -86,3 +86,7 @@ Alles Weitere (Netz auf eigene Spektren anwenden, Einstellungen, Erweitern, Fehl
   mit zwei Enden, und jedes Korn hat seine eigene Messzeit.
 - **Grenzen:** Es gelten alle [Grenzen der Simulation](https://github.com/PyProgMo/rfa-partikel#grenzen-der-simulation). Ob das Netz echte
   Spektren erkennt, ist offen.
+
+## Lizenz
+
+[MIT](LICENSE): Nutzung, Änderung und Weitergabe sind frei, ohne Gewähr.
